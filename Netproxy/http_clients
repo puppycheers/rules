@@ -2,7 +2,7 @@
   "http_clients": [
     {
       "tag": "s-download",
-      "detour": "香港手动"
+      "detour": "美国手动"
     }
   ]
 }
