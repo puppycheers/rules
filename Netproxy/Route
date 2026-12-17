@@ -24,6 +24,7 @@
           "geosite/telegram",
           "geoip/telegram",
           "geosite/tiktok",
+          "geosite/bilibili",
           "geosite/netflix",
           "geoip/netflix",
           "geosite/disney",
