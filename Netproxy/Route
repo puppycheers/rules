@@ -1,25 +1,15 @@
 {
   "route": {
+    "default_http_client": "s-download",
     "default_domain_resolver": "dns-direct",
     "rule_set": [
-      {
-        "type": "local",
-        "tag": [
-          "block",
-          "direct",
-          "proxy",
-          "custom-us"
-        ],
-        "format": "source",
-        "path": "./rules/local/{tag}.json"
-      },
       {
         "type": "remote",
         "tag": "Ads_AWAvenue",
         "format": "source",
         "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Singbox.json",
         "update_interval": "24h",
-        "path": "./rules/remote/Ads_AWAvenue.json"
+        "initial_path": "./rules/remote/Ads_AWAvenue.json"
       },
       {
         "type": "remote",
@@ -53,7 +43,7 @@
         "format": "binary",
         "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/{tag}.srs",
         "update_interval": "24h",
-        "path": "./rules/remote/{tag}.srs"
+        "initial_path": "./rules/remote/{tag}.srs"
       }
     ],
     "rules": [
@@ -84,35 +74,81 @@
         "outbound": "Proxy"
       },
       {
-        "rule_set": "proxy",
+        "domain": [
+          "dl.l.google.com"
+        ],
         "action": "route",
         "outbound": "代理-自定义"
       },
       {
-        "rule_set": "direct",
+        "domain_suffix": [
+          "qichiyu.com",
+          "v2rayssr.com",
+          "rmdown.com",
+          "digvps.com",
+          "v.ps",
+          "vps.hosting",
+          "bandwagonhost.com",
+          "dl.google.com",
+          "peekabo.io",
+          "ctexcel.com"
+        ],
+        "action": "route",
+        "outbound": "代理-自定义"
+      },
+      {
+        "domain_suffix": [
+          "time.windows.com",
+          "lanzov.com",
+          "hao123.com",
+          "puppycheers.top",
+          "galaxyappstore.com",
+          "sharon.io",
+          "gomami.io",
+          "steamcontent.com",
+          "steamserver.net",
+          "steamcdn-a.akamaihd.net",
+          "8686c.com",
+          "tnkjmec.com",
+          "clngaa.com",
+          "ksyna.com",
+          "eccdnx.com",
+          "pphimalayanrt.com",
+          "queniuqe.com",
+          "bscstorage.net",
+          "xdmgc.com",
+          "windowsupdate.com",
+          "delivery.mp.microsoft.com",
+          "do.dsp.mp.microsoft.com"
+        ],
         "action": "route",
         "outbound": "直连-自定义"
       },
       {
-        "rule_set": "custom-us",
+        "domain_keyword": [
+          "baidu",
+          "wacom"
+        ],
+        "action": "route",
+        "outbound": "直连-自定义"
+      },
+      {
+        "domain_suffix": [
+          "ultramobile.com",
+          "pornhub.com",
+          "micu.hk",
+          "nodeseek.com",
+          "tello.com",
+          "researchgate.net",
+          "unraid.net"
+        ],
         "action": "route",
         "outbound": "美国-自定义"
       },
       {
-        "type": "logical",
-        "mode": "and",
-        "rules": [
-          {
-            "clash_mode": "RuleAllowAds",
-            "invert": true
-          },
-          {
-            "rule_set": [
-              "block",
-              "Ads_AWAvenue",
-              "geosite/category-ads-all"
-            ]
-          }
+        "rule_set": [
+          "Ads_AWAvenue",
+          "geosite/category-ads-all"
         ],
         "action": "reject"
       },
